@@ -1,21 +1,3 @@
-# Repository 接口
-账本数据库的访问接口，类的层级结构如下
-
-- interface facade.Repository
-  - interface core.Repository
-    - vm.program.Storage
-    - db.RepositoryWrapper
-    - db.RepositoryImpl
-      - db.RepositoryRoot
-- facade.Repository： 账本数据库 readable 接口
-- core.Repository:    账本数据库 writable 接口，a snapshot of the repository
-- vm.program.Storage: 更新账本数据库的时候，调用 Listener，通知相关模块
-- db.RepositoryWrapper：封装了 BlockchainImpl, 对账本数据的访问转发给 BlockchainImpl.getRepository()
-- db.RepositoryImpl: 
-
-    保存临时的数据操作，分别存储 accout state, code, account storage。
-    Repository parent 代表已经固定的snapshot，所有的改动在本缓存中记录。
-- db.RepositoryRoot：代表账本的一个 snapshot 
 
 # Source 接口
 Source 代表一个 key-value 数据源，提供ket, set, delete操作。
